@@ -124,7 +124,16 @@ To achieve this, we can use the [RM6 LP core by TDK](https://www.tdk-electronics
 The main PCB has no copper, and is only used as a mechanical mount. The primary and secondary Windings are interleaved, in order to improve proximity effects, while keeping inter-winding capacitances at a moderate level.
 
 
----
-
 ## Output Filter Inductor
 The output filter is sized according to simulations performed in PLECS. To minimize the size of the output inductor, an off-the-shelve Inductor is used, such as the [HCM1A0805V3-101-R](https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hcm1a0805v3-automotive-power-inductor-data-sheet-elx1485-en.pdf).
+
+## Full-Bridge Rectifier
+For the rectifier, a full bridge rectifier is chosen, to simplify transformer design, by avoiding the need for a center tap. To avoid reverse recovery effects, which would worsen EMI performance of the converter, no synchronous rectifier is used. Instead, SiC-Schottky diodes are used. While this will generate more losses, the improved EMI performance certainly is worth it.
+
+## Current measurement
+
+Since the controller will regulate to a constant output current, the output current has to be known. For this, either the Output inductor current can be measured directly or it can be inferred by measuring the reflected current on the primary.
+Measuring the current directly on the secondary side is the easier method, since no special attention needs to be taken on the exact moment when sampling is performed, while sampling on the primary side needs to be carefully timed, in order not to measure an incorrect current (e.g. magnetization current). However, measuring on the secondary will require a dedicated isolated secondary side supply, which will require more space. To get a fast overcurrent protection (OCP), the current on the primary side can still be measured directly, if only for the OCP.
+For the current measurement on the secondary side, a ∆Σ-Modulator could be used. This would have the advantage of better noise immunity, while providing isolation. However, exact timed sampling would not be possible anymore.
+
+## Voltage measurement
