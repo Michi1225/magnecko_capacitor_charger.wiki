@@ -89,16 +89,42 @@ The preliminary design results in:
 - Output inductor saturation current: 1.5 A
 - Transformer turns ratio: 1:5
 - Transformer volt-second product: 25 Vµs
+- Primary Commutation Inductance: 100nH
 
 ---
+## MOSFET Selection
+When selecting the primary full bridge MOSFETs, the main focus lies in decreasing the effective output capacitance $C_{OSS}$, while maintaining sufficiently large breakdown voltage of at least 80V, and a relatively small $R_{DS,on}$. Minimizing the effective output capacitance allows for smaller commutation inductance while still ensuring ZVS, since the commutation inductance must provide enough energy to discharge and charge the output capacitance according to:\
+\
+$$\tfrac{1}{2}L_cI_{pk}^2 = \tfrac{1}{2}(2C_{OSS})V_{in}^2$$\
+\
+For this application, the [IAUZ20N08S5L300](https://www.infineon.com/assets/row/public/documents/10/49/infineon-iauz20n08s5l300-datasheet-en.pdf?fileId=5546d4626f1cf1c5016f1e6316a2012e) was used, with a $C_{OSS}$ of approximately 80pF at 50V, a Breakdown voltage of 80V and an on-state resistance of 30mΩ.
 
+## Commutation Inductance Design
+To avoid the need to design the Transformer for a specific leakage inductance, an external commutation inductor of approximately 100nH is added, which ensures the ZVS operation of the Converter. As seen in simulations, larger commutation inductance increases the transformers Voltage-Time product, and also decreases the maximal effective duty cycle by increasing the required dead time. Thus, we would like to minimize the needed commutation Inductance.\
+With the chosen Inductance and MOSFETs, the required peak current to ensure ZVS is:\
+\
+$$I_{pk} = \sqrt{\dfrac{2C_{OSS}V_{in,max}^2}{L_c}} = 2A$$\
+A current of 2A, should always be guaranteed in normal operation. According to simulations, the peak primary current is <10A. For this, a commercial product such as the [6-2176797-0](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1773151-4&DocType=Data%20Sheet&DocLang=English&DocFormat=pdf&PartCntxt=6-2176797-0) could be used. 
 ## Transformer Design
+The required turns ratio can be calculated in the following way:\
+\
+$$\dfrac{N_P}{N_S} =\dfrac{V_{in,min}}{V_{out,max}} = \dfrac{40V}{200V} = 1:5$$
+\
+\
+Even though one should account for losses, a 1:5 ratio will suffice, since the input voltage should never reach as low as 40V.
+According to simulations performed in PLECS, the peak primary side flux linkage is $\Psi_{max} = 25V\mu s$. To keep the transformer core from saturating, the core magnetic field density should stay below $B_{max} = 250mT$. With this we get an Area-Turns product of:\
+\
+$$N\cdot A = \dfrac{\Psi_{max}}{B_{max}} = \dfrac{25V\mu s}{250mT} = 100Tmm^2$$
+\
+\
+To achieve this, we can use the [RM6 LP core by TDK](https://www.tdk-electronics.tdk.com/inf/80/db/fer/rm_6.pdf) with 4 primary and 20 secondary windings. The windings are distributed on four 0.6mm PCBs with 4.5oz/ft^2 (or $\sim 157\mu m$) with the following stackup:\
+\
+<img width="952" height="782" alt="image" src="https://github.com/user-attachments/assets/914ddcd1-b8ce-441a-ab0e-a83110cd01e2" />
+\
+The main PCB has no copper, and is only used as a mechanical mount. The primary and secondary Windings are interleaved, in order to improve proximity effects, while keeping inter-winding capacitances at a moderate level.
 
-For the transformer, an EELP18 core appears suitable.
-
-A winding ratio of 4:20 can be used, while the secondary winding may be implemented on a separate PCB to simplify routing and improve manufacturability.
 
 ---
 
 ## Output Filter Inductor
-
+The output filter is sized according to simulations performed in PLECS. To minimize the size of the output inductor, an off-the-shelve Inductor is used, such as the [HCM1A0805V3-101-R](https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hcm1a0805v3-automotive-power-inductor-data-sheet-elx1485-en.pdf).
