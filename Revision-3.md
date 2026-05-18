@@ -136,4 +136,10 @@ Since the controller will regulate to a constant output current, the output curr
 Measuring the current directly on the secondary side is the easier method, since no special attention needs to be taken on the exact moment when sampling is performed, while sampling on the primary side needs to be carefully timed, in order not to measure an incorrect current (e.g. magnetization current). However, measuring on the secondary will require a dedicated isolated secondary side supply, which will require more space. To get a fast overcurrent protection (OCP), the current on the primary side can still be measured directly, if only for the OCP.
 For the current measurement on the secondary side, a ∆Σ-Modulator could be used. This would have the advantage of better noise immunity, while providing isolation. However, exact timed sampling would not be possible anymore.
 
+### Implementation
+As described above, two seperate current measurements are performed, one on the primary and one on the secondary side. On the primary side an (INA241)[https://www.ti.com/lit/ds/symlink/ina241a-q1.pdf?ts=1779093913659&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct-category%252Famplifiers%252Fcurrent-sense%252Fanalog%252Fproducts.html], a fast current sense amplifier, was used. The total maximum propagation delay from overcurrent to FET turn-off would be:\
+\
+$$t_{pd,max} = t_{INA} + t_{pd,COMP} + t_{pd, NAND} + t_{pd,LATCH} + t_{pd, AND} + t_{pd,GD} = 1\mu s + 7ns + 3.8ns + 4.3ns + 5.6ns + 115ns = 1.1\mu s$$ \
+\
+
 ## Voltage measurement
