@@ -153,7 +153,7 @@ As this application is designed to charge only an output capacitor as quickly as
 The first control scheme is a naïve constant current regulator. The equivalent circuit is the following:
 \
 
-<img width="480" height="277" alt="image" src="https://github.com/user-attachments/assets/1cfaf3eb-13a5-4896-b845-1ea0d6d8a87d" />
+<img width="480" height="277" alt="image" src="https://github.com/user-attachments/assets/501ddb3d-b0ba-4788-9666-deeee2255158" />
 
 we get the following circuit equations:\
 \
@@ -174,4 +174,4 @@ The proposed naïve implementation is a PI controller on the current, with
 $$G_{PI} = K_P(1 + \tfrac{\omega_z}{s})$$
 \
 and the resulting constrol scheme\
-<img width="566" height="129" alt="image" src="https://github.com/user-attachments/assets/47dd5f92-ce98-4a51-b227-1815408bfc05" />
+<img width="566" height="129" alt="image" src="https://github.com/user-attachments/assets/0245e6b8-d77d-4a44-8dec-e028822b877a" />
