@@ -181,6 +181,11 @@ The resulting closed loop system response can be seen below. It is obvious, that
 
 ## Output Voltage Compensated Current Controller
 In order to track the current reference properly, the system needs to be reduced to a first order system. This can be done by feed-forwarding the output voltage. The resulting equivalent circuit is the following:
+\
+<img width="490" height="277" alt="image" src="https://github.com/user-attachments/assets/fe199023-4d71-49e8-a70e-131c8e69918d" />
 
 
+
+<img width="871" height="305" alt="image" src="https://github.com/user-attachments/assets/d9f1f6c1-4b48-447b-8dab-1ff5e0cb1d6d" />
+<img width="871" height="305" alt="image" src="https://github.com/user-attachments/assets/d9f1f6c1-4b48-447b-8dab-1ff5e0cb1d6d" />
 
