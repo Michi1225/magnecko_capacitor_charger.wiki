@@ -175,3 +175,12 @@ $$G_{PI} = K_P(1 + \tfrac{\omega_z}{s})$$
 \
 and the resulting constrol scheme\
 <img width="566" height="129" alt="image" src="https://github.com/user-attachments/assets/0245e6b8-d77d-4a44-8dec-e028822b877a" />
+
+The resulting closed loop system response can be seen below. It is obvious, that a simple PI controller is unable to track this second order system.\
+<img width="1940" height="1938" alt="bode_step_response" src="https://github.com/user-attachments/assets/b9b246fa-333f-4acb-8d2f-24a4f3467a07" />
+
+## Output Voltage Compensated Current Controller
+In order to track the current reference properly, the system needs to be reduced to a first order system. This can be done by feed-forwarding the output voltage. The resulting equivalent circuit is the following:
+
+
+
