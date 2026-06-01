@@ -137,9 +137,41 @@ Measuring the current directly on the secondary side is the easier method, since
 For the current measurement on the secondary side, a ∆Σ-Modulator could be used. This would have the advantage of better noise immunity, while providing isolation. However, exact timed sampling would not be possible anymore.
 
 ### Implementation
-As described above, two seperate current measurements are performed, one on the primary and one on the secondary side. On the primary side an (INA241)[https://www.ti.com/lit/ds/symlink/ina241a-q1.pdf?ts=1779093913659&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct-category%252Famplifiers%252Fcurrent-sense%252Fanalog%252Fproducts.html], a fast current sense amplifier, was used. The total maximum propagation delay from overcurrent to FET turn-off would be:\
+As described above, two seperate current measurements are performed, one on the primary and one on the secondary side. On the primary side an [INA241](https://www.ti.com/lit/ds/symlink/ina241a-q1.pdf?ts=1779093913659&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct-category%252Famplifiers%252Fcurrent-sense%252Fanalog%252Fproducts.html) , a fast current sense amplifier, was used. The while it would in theory be possible to reconstruct the secondary side current (needed for current control) from the primary side current, a very high sensor bandwidth and exactly timed ADC sampling only inside the active power transfer window would be needed in order to avoid reconstruction errors. Thus, the primary side current measurement is primarily used for over-current protection (OCP). The total theoretic maximum propagation delay from overcurrent to FET turn-off would be:\
 \
 $$t_{pd,max} = t_{INA} + t_{pd,COMP} + t_{pd, NAND} + t_{pd,LATCH} + t_{pd, AND} + t_{pd,GD} = 1\mu s + 40ns + 3.8ns + 4.3ns + 5.6ns + 115ns = 1.2\mu s$$ \
 \
+The secondary side current measurement is used for the controller. It is implemented using a ∆Σ modulator, specifically, the [AMC0106M05](https://www.ti.com/lit/ds/symlink/amc0106m05.pdf?ts=1780289123784&ref_url=https%253A%252F%252Fwww.google.com%252F) was used. With an external clock of 20MHz, a $sinc^3$ filter, and an Oversampling ration of 256, we can achieve a resolution of 16bit at a sampling frequency of 78kSPS.
 
 ## Voltage measurement
+
+---
+# Control Scheme
+As this application is designed to charge only an output capacitor as quickly as possible, a constant current controller is used, that regulates the output inductor current to a constant value. Three different control schemes were evaluated.
+
+## Naïve Implementation
+The first control scheme is a naïve constant current regulator. The equivalent circuit is the following:
+\
+
+<img width="480" height="277" alt="image" src="https://github.com/user-attachments/assets/5078d44f-c544-40a7-b4a2-d59ab3d044bd" />
+
+we get the following circuit equations:\
+\
+$$L\dfrac{di_L}{dt} = V_{in} - i_L\cdot R - v_{out}$$\
+$$v_{out} = \dfrac{1}{C}\int_0^t i_L dt$$\
+Applying the Laplace transform to these equations and regrouping, we get:\
+\
+$$(sL + R) i_L = V_{in} - v_{out}$$\
+$$v_{out} = \dfrac{1}{sC} i_L$$\
+$$\Rightarrow i_L = V_{in}\dfrac{1}{R + sL + \tfrac{1}{sC}}$$
+
+With $V_{in} = \dfrac{V_{DC} \cdot n}{\pi}\varPhi$, we get the resulting transferfunction from $\varPhi$ to $i_L$\
+\
+$$G_{i\varPhi} = \dfrac{V_{DC} \cdot n}{\pi}\dfrac{sC}{1 + sCR + s^2LC}$$
+\
+The proposed naïve implementation is a PI controller on the current, with 
+\
+$$G_{PI} = K_P(1 + \tfrac{\omega_z}{s})$$
+\
+and the resulting constrol scheme\
+<img width="566" height="129" alt="image" src="https://github.com/user-attachments/assets/a8564166-2e5a-470a-8cae-2a34346d1909" />
