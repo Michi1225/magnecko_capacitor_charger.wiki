@@ -194,10 +194,14 @@ $$(sL + R) i_L = V_{in}'$$
 \
 where $V_{in}'$ is the PI output. The resulting phase shift is then:
 \
-$$\varPhi = \dfrac{V_{DC}\cdot n}{\pi}(V_{in}' + v_{out})$$
+$$\varPhi = \dfrac{\pi}{V_{DC}\cdot n}(V_{in}' + v_{out})$$
 \
-Assuming fairly slow system dynamics, we get the following closed loop transfer function:
-
+Assuming fairly slow system dynamics ($\hat v_{out} \approx 0$), we get the following transfer function:
+\
+$$G_{i v_{in}'} = \dfrac{V_{DC}\cdot n}{\pi}\dfrac{1}{R + sL}$$\
+$$G_{PI} = K_P(1+\tfrac{\omega_z}{s})$$\
+$$\Rightarrow G_{cl} =\dfrac{G_{i v_{in}'}G_{PI}}{1 + G_{i v_{in}'}G_{PI}} = \tfrac{}{}$$\
+\
 
 <img width="871" height="305" alt="image" src="https://github.com/user-attachments/assets/d9f1f6c1-4b48-447b-8dab-1ff5e0cb1d6d" />
 
