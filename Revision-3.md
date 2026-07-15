@@ -78,7 +78,7 @@ This allows for smaller magnetic components while still maintaining soft-switchi
 
 ---
 
-# Preliminary Design Calculations
+# Implementation Details
 
 According to initial PLECS simulations, a switching frequency of approximately 500 kHz appears reasonable.
 
@@ -145,6 +145,13 @@ The secondary side current measurement is used for the controller. It is impleme
 
 ## Voltage measurement
 
+The secondary side voltage measurement is also implemented using a ∆Σ modulator. For this, the [AMC0136](https://www.ti.com/lit/ds/symlink/amc0136.pdf?ts=1784109915407&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct-category%252Fisolation%252Fisolated-adcs%252Fproducts.html) was used, with the same configuration as the secondary side current measurement.
+
+## Safety Considerations
+
+As the involved voltages and energies can potentially be fatal, the design must implement some safety measures. To avoid any exposed potentially harmful pads, the whole PCB will be coated in conformal coating. This will prevent a person to touch any high voltage components.
+As this capacitor charger is meant for use in Magnecko's lower leg, and the HV leads will connect to the EPM controller on the foot via spring loaded pins, a safety mechanism had to be implemented to avoid exposing HV on the spring loaded pins, when no foot is connected. This specific implementation uses a Timeout Watchdog Timer, specifically the [TPS3435](https://www.ti.com/lit/ds/symlink/tps3435.pdf?ts=1784067724506) with a 20ms timeout. The triggering signal is fed through the spring loaded pins and then back again, such that if the foot is disconnected, the WD output is asserted, and the capacitors are discharged to below 60V within 2.5 seconds.
+
 ---
 # Control Scheme
 As this application is designed to charge only an output capacitor as quickly as possible, a constant current controller is used, that regulates the output inductor current to a constant value. Three different control schemes were evaluated.
@@ -201,7 +208,9 @@ Assuming fairly slow system dynamics ($\hat v_{out} \approx 0$), we get the foll
 $$G_{i v_{in}'} = \dfrac{V_{DC}\cdot n}{\pi}\dfrac{1}{R + sL}$$\
 $$G_{PI} = K_P(1+\tfrac{\omega_z}{s})$$\
 $$\Rightarrow G_{cl} =\dfrac{G_{i v_{in}'}G_{PI}}{1 + G_{i v_{in}'}G_{PI}} = \tfrac{}{}$$\
-\
 
 <img width="871" height="305" alt="image" src="https://github.com/user-attachments/assets/d9f1f6c1-4b48-447b-8dab-1ff5e0cb1d6d" />
 
+## Testing
+### Voltage measurement
+With the chosen configuration, 
